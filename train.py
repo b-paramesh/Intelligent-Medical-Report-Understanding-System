@@ -123,7 +123,7 @@ def train():
         return
         
     num_classes = len(label_encoder.classes_)
-    model, _ = build_model(max_len, max_vocab_size, num_classes)
+    model, attention_model = build_model(max_len, max_vocab_size, num_classes)
     
     print("Model Summary:")
     model.summary()
