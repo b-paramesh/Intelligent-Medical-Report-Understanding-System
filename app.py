@@ -18,12 +18,13 @@ st.set_page_config(page_title="IntelliMed | Healthcare NLP", page_icon="🩺", l
 # Injecting Premium CSS
 st.markdown("""
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
         
         /* Global Font & Background */
         html, body, [class*="css"] {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f1f5f9; /* Slate 100 */
         }
         
         /* Hide default Streamlit elements */
@@ -33,13 +34,14 @@ st.markdown("""
         
         /* Headers */
         h1, h2, h3 {
-            color: #1A365D;
+            color: #f8fafc;
             font-weight: 800;
+            letter-spacing: -0.02em;
         }
         
         h1 {
             font-size: 2.8rem;
-            background: -webkit-linear-gradient(45deg, #2B6CB0, #4299E1);
+            background: -webkit-linear-gradient(45deg, #10b981, #3b82f6); /* Emerald to Blue */
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 0.5rem;
@@ -47,9 +49,9 @@ st.markdown("""
         
         /* Sidebar styling */
         [data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+            background-color: #1e293b; /* Slate 800 */
+            border-right: 1px solid #334155;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
         }
         
         /* Buttons */
@@ -57,18 +59,19 @@ st.markdown("""
             width: 100%;
             border-radius: 12px;
             font-weight: 600;
-            background: linear-gradient(135deg, #3182ce 0%, #2b6cb0 100%);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             border: none;
             padding: 0.75rem 1.5rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(49, 130, 206, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
         }
         
         .stButton>button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(49, 130, 206, 0.3);
-            background: linear-gradient(135deg, #2b6cb0 0%, #2c5282 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
         }
         
         /* Metric Cards */
@@ -79,88 +82,106 @@ st.markdown("""
         }
         
         .metric-card {
-            background: white;
+            background: #1e293b;
             padding: 24px;
             border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
             flex: 1;
             display: flex;
             flex-direction: column;
-            border-top: 4px solid #4299E1;
-            transition: transform 0.2s;
+            border-top: 4px solid #10b981;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #334155;
+            border-top: 4px solid #10b981;
         }
         
         .metric-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            border-color: #475569;
         }
         
         .metric-value {
             font-size: 2.5rem;
             font-weight: 800;
-            color: #2D3748;
+            color: #f8fafc;
             line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
         
         .metric-label {
             font-size: 1rem;
-            color: #718096;
+            color: #94a3b8;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin-top: 8px;
         }
         
         /* Result Panels */
         .result-panel {
-            background: #ffffff;
+            background: #1e293b;
             padding: 30px;
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            border: 1px solid #edf2f7;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid #334155;
             height: 100%;
+            transition: border-color 0.3s;
+        }
+        .result-panel:hover {
+            border-color: #475569;
         }
         
         .result-title {
             font-size: 1.2rem;
-            color: #4A5568;
+            color: #cbd5e1;
             font-weight: 600;
             margin-bottom: 10px;
+            letter-spacing: 0.5px;
         }
         
         .result-value {
             font-size: 2rem;
-            color: #38A169;
+            color: #10b981;
             font-weight: 800;
             margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
         }
         
         /* Badges */
         .badge {
-            background-color: #EBF8FF;
-            color: #2B6CB0;
-            padding: 4px 12px;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            padding: 6px 14px;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 600;
             display: inline-block;
             margin-right: 8px;
             margin-bottom: 8px;
-            border: 1px solid #BEE3F8;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            transition: all 0.2s;
+        }
+        .badge:hover {
+            background-color: rgba(16, 185, 129, 0.2);
+            transform: scale(1.05);
         }
         
         /* Text areas and inputs */
         .stTextArea textarea {
+            background-color: #0f172a;
+            color: #f1f5f9;
             border-radius: 12px;
-            border: 1px solid #CBD5E0;
+            border: 1px solid #475569;
             padding: 15px;
             font-size: 1rem;
             line-height: 1.6;
-            transition: border-color 0.2s;
+            transition: all 0.3s ease;
         }
         
         .stTextArea textarea:focus {
-            border-color: #4299E1;
-            box-shadow: 0 0 0 1px #4299E1;
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
         }
     </style>
 """, unsafe_allow_html=True)
@@ -396,7 +417,7 @@ def main():
                 
                 pdf_bytes = create_pdf_report(report_text, prediction_label, confidence, top_n_words)
                 b64 = base64.b64encode(pdf_bytes).decode('latin1')
-                href = f'<a href="data:application/pdf;base64,{b64}" download="IntelliMed_Report.pdf" style="text-decoration: none;"><button style="width: 100%; border-radius: 12px; font-weight: 600; background: #E2E8F0; color: #2D3748; border: none; padding: 0.75rem 1.5rem; cursor: pointer; transition: 0.3s; margin-top: 10px;">📄 Download PDF Report</button></a>'
+                href = f'<a href="data:application/pdf;base64,{b64}" download="IntelliMed_Report.pdf" style="text-decoration: none;"><button style="width: 100%; border-radius: 12px; font-weight: 600; background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 0.75rem 1.5rem; cursor: pointer; transition: 0.3s; margin-top: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">📄 Download PDF Report</button></a>'
                 st.markdown(href, unsafe_allow_html=True)
                 st.markdown("</div>", unsafe_allow_html=True)
                 
