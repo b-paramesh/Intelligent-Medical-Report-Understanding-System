@@ -77,6 +77,10 @@ class PositionalEncoding(Layer):
         pe[:, 1::2] = np.cos(position * div_term)
         self.pe = tf.cast(pe, dtype=tf.float32)
 
+    def build(self, input_shape):
+        self.token_emb.build(input_shape)
+        super(PositionalEncoding, self).build(input_shape)
+
     def call(self, inputs):
         x = self.token_emb(inputs)
         return x + self.pe
